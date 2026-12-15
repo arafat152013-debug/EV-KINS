@@ -94,6 +94,7 @@ section{padding:64px 0 8px}
 .body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body h3{font-size:19px;font-weight:700;color:var(--dark)}
 .price{font-size:27px;font-weight:800;color:var(--green);line-height:1}
+.pnote{font-size:13px;font-weight:600;color:var(--muted);margin-top:-6px}
 .desc{font-size:14px;color:var(--muted)}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .spec{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:500}
@@ -253,7 +254,8 @@ const SHEET_URL = "";
 const PRODUCTS = [
   {
     name: "EV King T08",
-    price: 175000,   // DEMO price – asol dam pore bosan
+    price: "Call for price",
+    range: "৳90k – ৳160k",   // price range (na chaile "" likhun)
     image: "t08.jpg",
     status: "Available",
     tag: "Premium",
@@ -267,7 +269,8 @@ const PRODUCTS = [
   },
   {
     name: "EV King Retro",
-    price: 125000,   // DEMO price – asol dam pore bosan
+    price: "Call for price",
+    range: "৳90k – ৳160k",   // price range (na chaile "" likhun)
     image: "retro.jpg",
     status: "Available",
     tag: "",
@@ -279,7 +282,8 @@ const PRODUCTS = [
   },
   {
     name: "EV King City",
-    price: 68000,   // DEMO price – asol dam pore bosan
+    price: "Call for price",
+    range: "৳90k – ৳160k",   // price range (na chaile "" likhun)
     image: "city.jpg",
     status: "Available",
     tag: "",
@@ -334,7 +338,7 @@ const grid = $('#products');
 function renderProducts(list) {
   grid.innerHTML = '';
   list.forEach(p => {
-  const msg = `Hello EV King, I want to know about "${p.name}" (${money(p.price)}). Is it available?`;
+  const msg = `Hello EV King, I want to know about "${p.name}"${typeof p.price === 'number' ? ' (' + money(p.price) + ')' : ''}. Is it available?`;
   const out = /out|sold/i.test(p.status || '');
   const specs = Object.entries(p.specs || {}).map(([k, v]) =>
     `<div class="spec"><b>${esc(k)}</b>${esc(v)}</div>`).join('');
@@ -347,7 +351,8 @@ function renderProducts(list) {
     <div class="body">
       ${(p.status || p.tag) ? `<div class="meta">${p.status ? `<span class="badge ${out ? 'out' : ''}">${esc(p.status)}</span>` : ''}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>` : ''}
       <h3>${esc(p.name)}</h3>
-      <div class="price">${esc(money(p.price))}</div>
+      <div class="price">${esc(p.range || money(p.price))}</div>
+      ${p.range ? `<div class="pnote">${esc(money(p.price))}</div>` : ''}
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
       <div class="specs">${specs}</div>
       <div class="actions">
@@ -395,7 +400,7 @@ function parseCSV(t) {
   if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
   return rows;
 }
-const RESERVED = ['name', 'price', 'image', 'status', 'tag', 'desc', 'show'];
+const RESERVED = ['name', 'price', 'range', 'image', 'status', 'tag', 'desc', 'show'];
 /* Google Drive share link ke photo link e convert kore */
 function driveFix(u) {
   const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
