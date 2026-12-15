@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV King – Electric Scooty Price & Details</title>
+<meta name="description" content="EV King – electric scooty with price and full details. Call, WhatsApp, message or email us to order.">
+<meta name="theme-color" content="#0a4d24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#0a4d24;      /* dark green */
+  --green:#16a34a;     /* main green */
+  --light:#86efac;     /* light green */
+  --soft:#f0fdf4;      /* very light green background */
+  --text:#10261a;
+  --muted:#5b6b62;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI','Noto Sans Bengali',sans-serif;color:var(--text);background:#fff;line-height:1.55}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{width:min(1100px,100% - 32px);margin-inline:auto}
+
+/* icons */
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;line-height:1.2}
+.btn-wa{background:var(--green);color:#fff}
+.btn-wa:hover{background:#15803d}
+.btn-light{background:var(--light);color:var(--dark)}
+.btn-light:hover{background:#a7f3c0}
+.btn-ghost{border-color:var(--green);color:var(--green);background:#fff}
+.btn-ghost:hover{background:var(--soft)}
+.btn-outline-w{border-color:rgba(255,255,255,.75);color:#fff}
+.btn-outline-w:hover{background:rgba(255,255,255,.12)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--dark);box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:27px;letter-spacing:.5px}
+.logo .ic{color:var(--light);fill:var(--light);stroke:var(--light);width:24px;height:24px}
+.logo .ev{color:var(--light)}
+.logo .king{color:#fff}
+nav{display:none;gap:26px;font-weight:500;color:#d7f5e0;font-size:15px}
+nav a:hover{color:#fff}
+.bar .btn{padding:9px 18px;font-size:14px}
+@media(min-width:760px){nav{display:flex}}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#14803a 100%);color:#fff;padding:56px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(134,239,172,.14)}
+.hero::after{content:"";position:absolute;left:-60px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:rgba(134,239,172,.10)}
+.hero .container{position:relative;z-index:1}
+.pill{display:inline-block;background:rgba(134,239,172,.18);color:var(--light);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,7.5vw,56px);line-height:1.12;font-weight:800;max-width:700px}
+.hero h1 span{color:var(--light)}
+.hero p{margin-top:16px;max-width:520px;color:#d7f5e0;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* features */
+.features{margin-top:-56px;position:relative;z-index:2}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.fgrid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.feat{background:#fff;border-radius:var(--radius);padding:18px 14px;text-align:center;box-shadow:0 8px 28px rgba(10,77,36,.14);border:1px solid #e3f3e8}
+.feat .e{font-size:28px}
+.feat h4{margin-top:6px;font-size:14px;font-weight:600;color:var(--dark)}
+.feat p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* sections */
+section{padding:64px 0 8px}
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(26px,5vw,36px);font-weight:800;color:var(--dark)}
+.head h2 span{color:var(--green)}
+.head p{color:var(--muted);margin-top:6px}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:0 6px 24px rgba(10,77,36,.10);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e3f3e8}
+.ph{position:relative;aspect-ratio:1/1;background:#f4fbf6}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:600}
+.badge,.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.badge{background:var(--green);color:#fff}
+.badge.out{background:#6b7280}
+.tag{background:var(--dark);color:var(--light)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:19px;font-weight:700;color:var(--dark)}
+.price{font-size:27px;font-weight:800;color:var(--green);line-height:1}
+.desc{font-size:14px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:500}
+.spec b{display:block;color:var(--muted);font-weight:500;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.actions .btn{padding:10px 8px;font-size:14px}
+
+/* contact */
+.contact{background:var(--dark);color:#fff;margin-top:64px;padding:64px 0}
+.contact .head h2{color:#fff}
+.contact .head h2 span{color:var(--light)}
+.contact .head p{color:#bfe9cc}
+.cwrap{display:grid;gap:22px}
+@media(min-width:860px){.cwrap{grid-template-columns:1fr 1fr;align-items:start}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:rgba(255,255,255,.08);border:1px solid rgba(134,239,172,.25);border-radius:var(--radius);padding:18px 14px;display:flex;flex-direction:column;gap:6px;transition:.2s;min-width:0}
+.tile:hover{background:rgba(134,239,172,.18)}
+.tile .ic{width:26px;height:26px;color:var(--light)}
+.tile small{color:#bfe9cc;font-size:12px}
+.tile strong{font-size:14px;word-break:break-word}
+.info{grid-column:1/-1;font-size:14px;color:#d7f5e0;background:rgba(255,255,255,.06);border-radius:var(--radius);padding:14px 16px}
+form{background:#fff;color:var(--text);border-radius:var(--radius);padding:22px;display:grid;gap:12px}
+form h3{color:var(--dark);font-size:19px}
+label{font-size:13px;font-weight:600;color:var(--dark);display:grid;gap:4px}
+input,select,textarea{font-family:inherit;font-size:15px;padding:11px 12px;border:1.5px solid #cfe9d8;border-radius:12px;background:#fff;color:var(--text);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+footer{background:#06361a;color:#a7d9b8;text-align:center;padding:22px 0;font-size:13px}
+footer .logo{justify-content:center;font-size:22px;margin-bottom:6px}
+
+/* floating whatsapp button */
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);border:3px solid #fff}
+.fab .ic{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<!-- icons (ei part ta chhuben na) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<header>
+  <div class="container bar">
+    <a href="#top" class="logo" aria-label="EV King">
+      <svg class="ic"><use href="#i-bolt"/></svg>
+      <span><span class="ev">EV</span> <span class="king">King</span></span>
+    </a>
+    <nav>
+      <a href="#scooties">Our Scooties</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-light" id="callTop" href="#contact"><svg class="ic"><use href="#i-phone"/></svg>Call Now</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="container">
+      <span class="pill">⚡ 100% Electric</span>
+      <h1>Ride Electric.<br><span>Save Every Day.</span></h1>
+      <p>Smart electric scooties with low running cost, no petrol and easy home charging. See the price and details below, then message us directly.</p>
+      <div class="cta">
+        <a class="btn btn-light" id="heroWa" target="_blank" rel="noopener"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp Us</a>
+        <a class="btn btn-outline-w" href="#scooties">See Scooties</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container features">
+    <div class="fgrid" id="features"></div>
+  </div>
+
+  <section id="scooties">
+    <div class="container">
+      <div class="head">
+        <h2>Our <span>Electric Scooties</span></h2>
+        <p>Price and details. No online payment – just message or call us to order.</p>
+      </div>
+      <div class="grid" id="products"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="head">
+        <h2>Contact <span>EV King</span></h2>
+        <p>Choose whichever is easiest for you – we will reply as soon as we can.</p>
+      </div>
+      <div class="cwrap">
+        <div class="tiles">
+          <a class="tile" id="tWa" target="_blank" rel="noopener"><svg class="ic fill"><use href="#i-wa"/></svg><small>WhatsApp</small><strong id="tWaV"></strong></a>
+          <a class="tile" id="tPhone"><svg class="ic"><use href="#i-phone"/></svg><small>Call</small><strong id="tPhoneV"></strong></a>
+          <a class="tile" id="tSms"><svg class="ic"><use href="#i-sms"/></svg><small>Message (SMS)</small><strong id="tSmsV"></strong></a>
+          <a class="tile" id="tMail"><svg class="ic"><use href="#i-mail"/></svg><small>Email</small><strong id="tMailV"></strong></a>
+          <div class="info" id="info"></div>
+        </div>
+
+        <form id="enq">
+          <h3>Send us a message</h3>
+          <label>Your name<input name="name" required placeholder="Your name"></label>
+          <label>Your phone number<input name="phone" type="tel" required placeholder="01XXXXXXXXX"></label>
+          <label>Which scooty?<select name="model" id="model"></select></label>
+          <label>Message (optional)<textarea name="msg" rows="3" placeholder="Write your question here"></textarea></label>
+          <div class="row2">
+            <button class="btn btn-wa" type="submit" value="wa"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp</button>
+            <button class="btn btn-ghost" type="submit" value="sms"><svg class="ic"><use href="#i-sms"/></svg>SMS</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo"><span class="ev">EV</span> <span class="king">King</span></div>
+    <div>© <span id="year"></span> EV King. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic fill"><use href="#i-wa"/></svg></a>
+
+<script>
+/* =====================================================================
+   ⭐ EKHANE SOB INFO BODLAN ⭐
+   Shudhu "..." er bhitorer likha bodlan. Comma (,) ar quote (") ta rekhe dien.
+   ===================================================================== */
+
+/* 1) Apnar shop er info */
+const SHOP = {
+  phone:    "01700000000",              // apnar phone number (01XXXXXXXXX)
+  whatsapp: "01700000000",              // apnar WhatsApp number (01XXXXXXXXX)
+  email:    "evking@example.com",       // apnar email
+  address:  "Shop address likhun, City", // dokan er thikana
+  hours:    "Open every day, 10:00 AM – 8:00 PM", // dokan khola-bondher shomoy
+  currency: "৳"
+};
+
+/* 2) GOOGLE SHEET LINK (shobcheye shohoj upay)
+      Scooty list Google Sheet e rakhle phone theke edit korlei website nijei update hobe.
+      Sheet er "Publish to web" CSV link ta ekhane quote er bhitore boshan.
+      Link khali rakhle niche er SAMPLE list dekhabe. */
+const SHEET_URL = "";
+
+/* 3) SAMPLE scooty list (shudhu SHEET_URL khali thakle kaj kore). Notun scooty jog korte ekta { ... }, block copy kore niche paste korun.
+      price: number dile 85000 likhun (comma chhara). Dam na dite chaile "Call for price" likhun (quote shoho).
+      image: photo ta "images" folder e rakhun, tarpor naam ta ekhane likhun.
+      status: "Available" ba "Stock Out".  tag: chaile "New" / "Best Seller" likhun, na chaile "" rakhun.
+      ⚠️ Niche shob nam, dam ar specs SAMPLE – apnar asol info diye bodle dien. */
+const PRODUCTS = [
+  {
+    name: "EV King T08",
+    price: "Call for price",
+    image: "t08.jpg",
+    status: "Available",
+    tag: "Premium",
+    desc: "Premium electric scooter with LED headlight and advanced braking system.",
+    specs: {
+      "Motor power": "1500W",
+      "Top speed": "70 km/h",
+      "Battery": "Lithium 72V 40A",
+      "Range": "Up to 100 km"
+    }
+  },
+  {
+    name: "EV King Retro",
+    price: "Call for price",
+    image: "retro.jpg",
+    status: "Available",
+    tag: "",
+    desc: "Retro style scooty with a wide comfortable seat and backrest.",
+    specs: {
+      "Color": "Red & White",
+      "Backrest": "Yes"
+    }
+  },
+  {
+    name: "EV King City",
+    price: "Call for price",
+    image: "city.jpg",
+    status: "Available",
+    tag: "",
+    desc: "Easy city riding with a front basket and rear carrier.",
+    specs: {
+      "Color": "Light pink & Black",
+      "Front basket": "Yes",
+      "Rear carrier": "Yes"
+    }
+  }
+];
+
+/* 4) Upore je 4-ta box dekhay (chaile text bodlan) */
+const FEATURES = [
+  { icon: "💰", title: "Low Running Cost", text: "Petrol er cheye onek kom kharoch" },
+  { icon: "🌿", title: "Eco Friendly",     text: "No petrol, no smoke" },
+  { icon: "🔌", title: "Home Charging",    text: "Ghore boshei charge" },
+  { icon: "🛵", title: "Easy to Ride",     text: "Shohoj ar smooth" }
+];
+
+/* =====================================================================
+   Eitar niche kichu bodlanor dorkar nai
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const intl = n => { n = String(n).replace(/\D/g, ''); return n.startsWith('0') ? '880' + n.slice(1) : n; };
+const TEL  = 'tel:+' + intl(SHOP.phone);
+const wa   = t => 'https://wa.me/' + intl(SHOP.whatsapp) + '?text=' + encodeURIComponent(t);
+const sms  = t => 'sms:+' + intl(SHOP.phone) + '?&body=' + encodeURIComponent(t);
+const mail = (s, b) => 'mailto:' + SHOP.email + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b);
+const money = p => typeof p === 'number' ? SHOP.currency + ' ' + p.toLocaleString('en-IN') : p;
+const hello = 'Hello EV King, I want to know about your electric scooty.';
+
+/* contact links */
+$('#callTop').href = TEL;
+$('#heroWa').href = wa(hello);
+$('#fab').href = wa(hello);
+$('#tWa').href = wa(hello);    $('#tWaV').textContent = SHOP.whatsapp;
+$('#tPhone').href = TEL;       $('#tPhoneV').textContent = SHOP.phone;
+$('#tSms').href = sms(hello);  $('#tSmsV').textContent = SHOP.phone;
+$('#tMail').href = mail('Enquiry about electric scooty', hello); $('#tMailV').textContent = SHOP.email;
+$('#info').innerHTML = '📍 ' + esc(SHOP.address) + '<br>🕙 ' + esc(SHOP.hours);
+$('#year').textContent = new Date().getFullYear();
+
+/* features */
+$('#features').innerHTML = FEATURES.map(f =>
+  `<div class="feat"><div class="e">${esc(f.icon)}</div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div>`
+).join('');
+
+/* products */
+const grid = $('#products');
+function renderProducts(list) {
+  grid.innerHTML = '';
+  list.forEach(p => {
+  const msg = `Hello EV King, I want to know about "${p.name}" (${money(p.price)}). Is it available?`;
+  const out = /out|sold/i.test(p.status || '');
+  const specs = Object.entries(p.specs || {}).map(([k, v]) =>
+    `<div class="spec"><b>${esc(k)}</b>${esc(v)}</div>`).join('');
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="ph">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
+    </div>
+    <div class="body">
+      ${(p.status || p.tag) ? `<div class="meta">${p.status ? `<span class="badge ${out ? 'out' : ''}">${esc(p.status)}</span>` : ''}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>` : ''}
+      <h3>${esc(p.name)}</h3>
+      <div class="price">${esc(money(p.price))}</div>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+      <div class="specs">${specs}</div>
+      <div class="actions">
+        <a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn btn-ghost" href="${TEL}"><svg class="ic"><use href="#i-phone"/></svg>Call</a>
+        <a class="btn btn-ghost" href="${sms(msg)}"><svg class="ic"><use href="#i-sms"/></svg>Message</a>
+        <a class="btn btn-ghost" href="${mail('Enquiry: ' + p.name, msg)}"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </div>`;
+  const img = el.querySelector('img');
+  img.addEventListener('error', () => {
+    const d = document.createElement('div');
+    d.className = 'noimg';
+    d.textContent = 'Photo coming soon';
+    img.replaceWith(d);
+  });
+  if (!p.image) img.dispatchEvent(new Event('error'));
+  grid.appendChild(el);
+  });
+  $('#model').innerHTML = list.map(p => `<option>${esc(p.name)}</option>`).join('') + '<option>Not sure – need advice</option>';
+}
+
+/* enquiry form */
+$('#enq').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = `Hello EV King,\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nInterested in: ${f.get('model')}\n${f.get('msg') || ''}`;
+  const via = e.submitter && e.submitter.value;
+  if (via === 'sms') { location.href = sms(text); } else { window.open(wa(text), '_blank'); }
+});
+
+/* ---- Google Sheet theke scooty list load kora ---- */
+function parseCSV(t) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) {
+      if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const RESERVED = ['name', 'price', 'image', 'status', 'tag', 'desc', 'show'];
+/* Google Drive share link ke photo link e convert kore */
+function driveFix(u) {
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200' : u;
+}
+function rowsToProducts(rows) {
+  const head = rows[0].map(h => h.trim());
+  return rows.slice(1).filter(r => r.some(c => c.trim())).map(r => {
+    const p = { specs: {} };
+    head.forEach((h, i) => {
+      const v = (r[i] || '').trim(), k = h.toLowerCase();
+      if (!h) return;
+      if (RESERVED.includes(k)) p[k] = v;
+      else if (v) p.specs[h] = v;
+    });
+    p.image = driveFix(p.image || '');
+    const num = (p.price || '').replace(/,/g, '');
+    p.price = /^\d+$/.test(num) ? Number(num) : (p.price || 'Call for price');
+    return p;
+  }).filter(p => p.name && !/^(no|hide|false)$/i.test(p.show || ''));
+}
+(async function loadProducts() {
+  if (!SHEET_URL) { renderProducts(PRODUCTS); return; }
+  const note = t => '<p style="grid-column:1/-1;text-align:center;color:#5b6b62">' + t + '</p>';
+  grid.innerHTML = note('Loading scooties…');
+  try {
+    const res = await fetch(SHEET_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = rowsToProducts(parseCSV(await res.text()));
+    if (!list.length) throw new Error('empty');
+    renderProducts(list);
+  } catch (err) {
+    grid.innerHTML = note('Could not load the list right now. Please call or WhatsApp us for price and details.');
+    $('#model').innerHTML = '<option>Not sure – need advice</option>';
+  }
+})();
+</script>
+</body>
+</html>
