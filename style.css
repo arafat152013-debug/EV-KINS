@@ -91,9 +91,9 @@ nav.main a[aria-current="page"]{background:var(--forest);color:var(--off)}
 .orb.a{width:340px;height:340px;left:-110px;top:60px;background:#b9ecd0}
 .orb.b{width:300px;height:300px;right:-90px;top:200px;background:#f7e4a6;opacity:.45}
 .hero-logo{position:relative;width:min(560px,92%);margin:6px auto 0}
-.hero-logo::before{content:"";position:absolute;inset:6% 4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(243,207,107,.55),rgba(34,164,93,.16) 60%,transparent 75%);filter:blur(14px)}
+.hero-logo::before{content:"";position:absolute;inset:6% 4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(243,207,107,.32),rgba(34,164,93,.14) 60%,transparent 75%);filter:blur(14px)}
 .hero-logo img{width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(21,97,58,.28))}
-.shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(logo.webp) center/contain no-repeat;mask:url(logo.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 49%,rgba(255,246,205,.9) 52%,transparent 63%);background-size:260% 100%;background-position:130% 0}
+.shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(logo.webp) center/contain no-repeat;mask:url(logo.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 49%,rgba(255,246,205,.5) 52%,transparent 63%);background-size:260% 100%;background-position:130% 0}
 .hero h1{margin-top:22px;font-size:clamp(30px,6.4vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.025em;color:var(--forest);text-wrap:balance}
 .hero p.sub{margin:14px auto 0;max-width:34em;color:var(--muted);font-size:18px}
 .hsearch{display:flex;align-items:center;gap:8px;max-width:620px;margin:26px auto 0;padding:7px 7px 7px 18px;background:var(--white);border:1.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
@@ -149,6 +149,9 @@ nav.main a[aria-current="page"]{background:var(--forest);color:var(--off)}
 .badge.out{background:#eef1ee;color:#5c6b62}.badge.out::before{background:#8a978f}
 .tag{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--forest-d)}
 .body h3{font-size:25px;font-weight:700;line-height:1.15;color:var(--forest)}
+.colour{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;margin-top:-4px}
+.sw{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(21,97,58,.25);background:var(--sage)}
+.sw-red{background:#d6322f}.sw-white{background:#fff}.sw-grey,.sw-gray{background:#9aa3a0}
 .price{font-size:32px;font-weight:800;color:var(--leaf-d);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .price.txt{font-size:24px}
 .pnote{font-size:15px;font-weight:500;color:var(--muted);margin-top:-4px}
@@ -260,7 +263,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid rgba(24
   .hero-logo{animation:enter 1.1s cubic-bezier(.2,.8,.2,1) backwards}
   .hero-logo img{animation:float 7s ease-in-out 1.1s infinite}
   .hero-logo::before{animation:glow 5s ease-in-out infinite}
-  .shine{animation:shine 5.5s ease-in-out 1.6s infinite}
+  .shine{animation:shine 7s ease-in-out 1.8s infinite}
   .orb.a{animation:drift 14s ease-in-out infinite}
   .orb.b{animation:drift 17s ease-in-out -6s infinite reverse}
   .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
@@ -270,7 +273,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid rgba(24
   main{animation:pagein .5s ease both}
 }
 @keyframes enter{from{opacity:0;transform:scale(.88) translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes glow{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes shine{0%,50%{background-position:130% 0}100%{background-position:-70% 0}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,34px)}}

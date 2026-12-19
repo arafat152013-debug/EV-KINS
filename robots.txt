@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arafat152013-debug.github.io/EV-KINS/sitemap.xml

@@ -38,7 +38,7 @@ if (menuBtn) menuBtn.addEventListener('click', () => {
 });
 
 /* ---------- search ---------- */
-const hay = p => [p.name, p.desc, p.tag, p.status, typeof p.price === 'number' ? p.price : p.price, p.range || '',
+const hay = p => [p.name, p.color || '', p.desc, p.tag, p.status, typeof p.price === 'number' ? p.price : p.price, p.range || '',
   ...Object.entries(p.specs || {}).flat()].join(' ').toLowerCase();
 const HAY = PRODUCTS.map(hay);
 const find = q => {
@@ -55,7 +55,7 @@ function drawResults() {
   const r = find(q);
   sres.innerHTML = r.length
     ? r.map(i => row(PRODUCTS[i], i)).join('') + `<a class="all" href="scooties.html?q=${encodeURIComponent(q)}">See all results for “${esc(q)}”</a>`
-    : `<div class="none">No scooty found for “${esc(q)}”. Try “Retro”, “T08” or “70 km/h”.</div>`;
+    : `<div class="none">No scooty found for “${esc(q)}”. Try “Red”, “Grey” or “70 km/h”.</div>`;
 }
 const row = (p, i) => `<a href="scooty.html?i=${i}"><img src="${esc(p.image)}" alt=""><div><b>${esc(p.name)}</b><span>${esc(money(p.price))}${p.range ? ' · ' + esc(p.range) : ''}</span></div></a>`;
 function openSearch() { if (!panel) return; panel.classList.add('open'); drawResults(); setTimeout(() => sin.focus(), 30); }
@@ -113,18 +113,19 @@ function card(p, i, delay) {
   const price = typeof p.price === 'number'
     ? `<div class="price" data-count="${p.price}">${esc(money(p.price))}</div>`
     : `<div class="price txt">${esc(p.price)}</div>`;
-  const specs = Object.entries(p.specs || {}).slice(0, 3).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const specs = Object.entries(p.specs || {}).slice(0, 2).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const out = /out/i.test(p.status);
   return `<article class="card reveal" style="--d:${delay || 0}s">
     <a class="ph" href="scooty.html?i=${i}" aria-label="View ${esc(p.name)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></a>
     <div class="body">
       <div class="meta"><span class="badge${out ? ' out' : ''}">${esc(p.status || 'Available')}</span>${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
       <h3><a href="scooty.html?i=${i}">${esc(p.name)}</a></h3>
+      ${p.color ? `<div class="colour"><i class="sw sw-${esc(p.color.toLowerCase())}"></i>Colour: ${esc(p.color)}</div>` : ''}
       ${price}${p.range ? `<div class="pnote">Range ${esc(p.range)}</div>` : ''}
       <dl class="specs">${specs}</dl>
       <div class="actions">
         <a class="btn btn-line small" href="scooty.html?i=${i}">Details</a>
-        <a class="btn btn-solid small" target="_blank" rel="noopener" href="${esc(wa('Hello EV King, I want to know about ' + p.name + '.'))}"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn btn-solid small" target="_blank" rel="noopener" href="${esc(wa('Hello EV King, I want to know about the ' + p.name + ' (' + money(p.price) + ').'))}"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
     </div></article>`;
 }
@@ -133,7 +134,7 @@ const startPrice = p => typeof p.price === 'number' ? p.price : (parseFloat((Str
 /* ---------- page: home ---------- */
 if (PAGE === 'home') {
   $('#featured').innerHTML = PRODUCTS.slice(0, 3).map((p, i) => card(p, i, i * .1)).join('');
-  $('#chips').innerHTML = PRODUCTS.map(p => `<a class="chip" href="scooties.html?q=${encodeURIComponent(p.name.replace(/^EV King\s*/i, ''))}">${esc(p.name.replace(/^EV King\s*/i, ''))}</a>`).join('')
+  $('#chips').innerHTML = [...new Set(PRODUCTS.map(p => p.color).filter(Boolean))].map(c => `<a class="chip" href="scooties.html?q=${encodeURIComponent(c)}">${esc(c)} scooter</a>`).join('')
     + '<a class="chip" href="scooties.html?q=70%20km%2Fh">70 km/h</a>';
   const n = PRODUCTS.filter(p => typeof p.price === 'number');
   const lowest = n.length ? Math.min(...n.map(p => p.price)) : null;
@@ -149,17 +150,17 @@ if (PAGE === 'scooties') {
   let filter = 'all';
   const params = new URLSearchParams(location.search);
   q.value = params.get('q') || '';
-  const tags = [...new Set(PRODUCTS.map(p => p.tag).filter(Boolean))];
+  const tags = [...new Set(PRODUCTS.map(p => p.color).filter(Boolean))];
   $('#fchips').innerHTML = ['All', 'Available', ...tags].map(t => `<button type="button" class="chip" data-f="${esc(t.toLowerCase())}" aria-pressed="${t === 'All'}">${esc(t)}</button>`).join('');
   function draw() {
     let ids = find(q.value.trim());
     if (filter === 'available') ids = ids.filter(i => !/out/i.test(PRODUCTS[i].status));
-    else if (filter !== 'all') ids = ids.filter(i => (PRODUCTS[i].tag || '').toLowerCase() === filter);
+    else if (filter !== 'all') ids = ids.filter(i => (PRODUCTS[i].color || '').toLowerCase() === filter);
     if (sort.value === 'low') ids.sort((a, b) => startPrice(PRODUCTS[a]) - startPrice(PRODUCTS[b]));
     if (sort.value === 'high') ids.sort((a, b) => startPrice(PRODUCTS[b]) - startPrice(PRODUCTS[a]));
     cnt.textContent = ids.length + (ids.length === 1 ? ' scooty' : ' scooties') + (q.value.trim() ? ' for “' + q.value.trim() + '”' : '');
     box.innerHTML = ids.length ? ids.map((i, k) => card(PRODUCTS[i], i, k * .08)).join('')
-      : `<div class="empty" style="grid-column:1/-1"><b>No scooty found</b>Try a different word, like “Retro”, “T08” or “battery”.<div class="cta"><button class="btn btn-solid" id="clear" type="button">Show all scooties</button></div></div>`;
+      : `<div class="empty" style="grid-column:1/-1"><b>No scooty found</b>Try a different word, like “Red”, “Grey” or “battery”.<div class="cta"><button class="btn btn-solid" id="clear" type="button">Show all scooties</button></div></div>`;
     watchAll(box);
     const c = $('#clear'); if (c) c.onclick = () => { q.value = ''; filter = 'all'; $$('#fchips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === 'all')); draw(); };
   }
@@ -180,8 +181,8 @@ if (PAGE === 'scooty') {
     document.title = p.name + ' | EV King';
     $('#crumbName').textContent = p.name;
     const out = /out/i.test(p.status);
-    const specs = Object.entries(p.specs || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    const msg = 'Hello EV King, I want to know about ' + p.name + '.';
+    const specs = [...(p.color ? [['Colour', p.color]] : []), ...Object.entries(p.specs || {})].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const msg = 'Hello EV King, I want to know about the ' + p.name + ' (' + money(p.price) + ').';
     root.innerHTML = `<button class="bigph rise" id="bigph" type="button" aria-label="Open photo bigger"><img src="${esc(p.image)}" alt="${esc(p.name)}"></button>
       <div class="dinfo rise" style="--d:.1s">
         <div class="meta"><span class="badge${out ? ' out' : ''}">${esc(p.status || 'Available')}</span>${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>

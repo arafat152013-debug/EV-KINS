@@ -8,7 +8,7 @@ const SHOP = {
   phone:    "01711249072",
   whatsapp: "01711249072",
   email:    "ev.king@gmail.com",
-  address:  "Shivgonj",
+  address:  "Shivgonj, Sylhet, Bangladesh",
   hours:    "Open every day, 10:00 AM – 8:00 PM",
   mapLink:  "https://maps.app.goo.gl/zmpRUYpC3usM8r7B7",
   currency: "৳"
@@ -16,13 +16,26 @@ const SHOP = {
 
 /* Scooty list.
    price:  a number like 85000, or the text "Call for price".
-   range:  a price range such as "৳90k – ৳160k", or "".
+   color:  the scooty colour, used for search and the colour filter.
+   range:  optional price range text, or "".
    status: "Available" or "Stock Out".     tag: "New", "Premium", "Best Seller" or "". */
 const PRODUCTS = [
   {
-    name: "EV King T08",
-    price: "Call for price",
-    range: "৳90k – ৳160k",
+    name: "Red Electric Scooter",
+    color: "Red",
+    price: 150000,
+    image: "retro.jpg",
+    status: "Available",
+    tag: "",
+    desc: "Retro style scooty with a wide comfortable seat and backrest.",
+    specs: {
+      "Top speed": "70 km/h"
+    }
+  },
+  {
+    name: "Grey Electric Scooter",
+    color: "Grey",
+    price: 120000,
     image: "t08.jpg",
     status: "Available",
     tag: "Premium",
@@ -33,19 +46,8 @@ const PRODUCTS = [
       "Battery": "Lithium 72V 40A",
       "Range": "Up to 100 km"
     }
-  },
-  {
-    name: "EV King Retro",
-    price: 90000,
-    image: "retro.jpg",
-    status: "Available",
-    tag: "",
-    desc: "Retro style scooty with a wide comfortable seat and backrest.",
-    specs: {
-      "Top speed": "70 km/h",
-      "Capacity": "30k / per day"
-    }
   }
+  /* White Electric Scooter, ৳90,000: will be added when its photo is ready. */
 ];
 
 /* "Why electric" points */
