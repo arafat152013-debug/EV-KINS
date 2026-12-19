@@ -33,6 +33,16 @@ const PRODUCTS = [
     }
   },
   {
+    name: "White Electric Scooter",
+    color: "White",
+    price: 90000,
+    image: "white.jpg",
+    status: "Available",
+    tag: "",
+    desc: "White electric scooter with a front basket and a rear carrier.",
+    specs: {}
+  },
+  {
     name: "Grey Electric Scooter",
     color: "Grey",
     price: 120000,
@@ -47,7 +57,6 @@ const PRODUCTS = [
       "Range": "Up to 100 km"
     }
   }
-  /* White Electric Scooter, ৳90,000: will be added when its photo is ready. */
 ];
 
 /* "Why electric" points */
